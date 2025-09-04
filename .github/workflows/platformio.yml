@@ -7,7 +7,7 @@ on: [push, pull_request]
 jobs:
   build:
 
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         os: [ubuntu-latest]
@@ -33,10 +33,14 @@ jobs:
         run: pip install --upgrade platformio
 
       - name: Build 00.HelloWorld
-        run: pio ci --project-conf="extras/ci/ci_platformio.ini" --lib="." --lib="examples/00.HelloWorld" "examples/00.HelloWorld/00.HelloWorld.ino"
+        run: pio ci --project-conf="extras/ci/ci_platformio.ini" --lib="." 
+          --lib="examples/00.HelloWorld" 
+          "examples/00.HelloWorld/00.HelloWorld.ino"
 
       - name: Build 02.QuadcopterAdvanced
-        run: pio ci --project-conf="extras/ci/ci_platformio.ini" --lib="." --lib="examples/02.QuadcopterAdvanced" "examples/02.QuadcopterAdvanced/02.QuadcopterAdvanced.ino"
+        run: pio ci --project-conf="extras/ci/ci_platformio.ini" --lib="." 
+          --lib="examples/02.QuadcopterAdvanced" 
+          "examples/02.QuadcopterAdvanced/02.QuadcopterAdvanced.ino"
 
       - name: PlatformIO prune
         if: ${{ always() }}
